@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema CRUD con Base de Datos en la Nube</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Sistema de Empleados con Supabase</h1>
+            <p class="subtitle">Base de datos PostgreSQL gratuita en la nube</p>
+            <div id="connectionStatus" class="status offline">Desconectado</div>
+        </header>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>Formulario de Empleados</h2>
+                <form id="employeeForm">
+                    <input type="hidden" id="employeeId">
+                    
+                    <div class="form-group">
+                        <label for="name">Nombre Completo *</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="department">Departamento *</label>
+                        <select id="department" name="department" required>
+                            <option value="">Seleccione</option>
+                            <option value="Ventas">Ventas</option>
+                            <option value="Marketing">Marketing</option>
+                            <option value="TI">TI</option>
+                            <option value="RRHH">RRHH</option>
+                            <option value="Contabilidad">Contabilidad</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="salary">Salario ($)</label>
+                        <input type="number" id="salary" name="salary" min="0" step="100">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="hireDate">Fecha de Contratación</label>
+                        <input type="date" id="hireDate" name="hireDate">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="active" name="active" checked>
+                            Empleado Activo
+                        </label>
+                    </div>
+                    
+                    <div class="form-buttons">
+                        <button type="submit" id="saveBtn" class="btn btn-primary">Guardar</button>
+                        <button type="button" id="updateBtn" class="btn btn-secondary" disabled>Actualizar</button>
+                        <button type="button" id="cancelBtn" class="btn btn-cancel" disabled>Cancelar</button>
+                    </div>
+                </form>
+                
+                <div class="search-section">
+                    <h3>Buscar Empleados</h3>
+                    <div class="search-box">
+                        <input type="text" id="searchInput" placeholder="Buscar por nombre o email...">
+                        <button type="button" id="searchBtn" class="btn btn-search">Buscar</button>
+                        <button type="button" id="clearSearchBtn" class="btn btn-clear">Limpiar</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="data-section">
+                <h2>Lista de Empleados</h2>
+                <div class="stats">
+                    <div class="stat-item">
+                        <span class="stat-label">Total:</span>
+                        <span id="totalCount" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Activos:</span>
+                        <span id="activeCount" class="stat-value">0</span>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="employeesTable">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Departamento</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableBody">
+                            <tr>
+                                <td colspan="5" class="no-data">Cargando empleados...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div class="controls">
+                    <button type="button" id="exportBtn" class="btn btn-success">Exportar Datos</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Incluir Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
